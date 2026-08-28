@@ -1,0 +1,37 @@
+-- Cria o banco de dados
+CREATE DATABASE Brain_Up;
+USE Brain_Up;
+
+-- Criando tabela estudante
+CREATE TABLE estudante (
+    id_estudante INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(28),
+    idade INT,
+    senha VARCHAR(15),
+    email VARCHAR(100),
+    data_cadastro DATETIME,
+    frequencia_estudante VARCHAR(37)
+);
+
+-- Analisar tabela
+DESC estudante;
+
+
+-- Criando tabela atividade
+CREATE TABLE atividade (
+    id_atividade INT PRIMARY KEY AUTO_INCREMENT,
+    tempo_inicio DATETIME,
+    materia VARCHAR(11),
+    nota INT,
+    tempo_desejado TIME,
+    duracao TIME,
+    nivel_dificuldade VARCHAR(4),
+    status_n VARCHAR(6),
+    idEstudante INT,
+
+    FOREIGN KEY (idEstudante)
+        REFERENCES estudante(id_estudante)
+);
+
+-- Analisar tabela
+DESC atividade;
